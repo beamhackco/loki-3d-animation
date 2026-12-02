@@ -5,10 +5,11 @@ import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NoToneMapping } from "three";
-import { useResponsiveQuality } from "@/hooks/useResponsiveQuality";
+import { useResponsiveQuality, type QualitySettings } from "@/hooks/useResponsiveQuality";
 import { useSceneAnimation } from "@/hooks/useSceneAnimation";
 import { getNoiseTexture } from "@/lib/noiseTexture";
 import { BASE_FOV } from "@/lib/space";
+import { SHOW_LOKI } from "@/lib/stage";
 import { createCurveTexture } from "@/lib/tendrilBuffers";
 import { createTendrils } from "@/lib/tendrilPaths";
 import { useSceneStore } from "@/store/sceneStore";
@@ -16,11 +17,13 @@ import { AtmosphericFog } from "./AtmosphericFog";
 import { CameraController } from "./CameraController";
 import { Character } from "./Character";
 import { CinematicLighting } from "./CinematicLighting";
+import { DoomsdayTitle } from "./DoomsdayTitle";
 import { EnergyParticles } from "./EnergyParticles";
 import { PostEffects } from "./PostEffects";
 import { Rival } from "./Rival";
 import { Tendrils } from "./Tendrils";
 import { WaterFloor } from "./WaterFloor";
+import { Witches } from "./Witches";
 
 /** Compiles every shader up front, then reports ready after warm-up frames. */
 function Preloader() {
@@ -63,13 +66,24 @@ function NoiseAnisotropy({ level }: { level: number }) {
   return null;
 }
 
-function World() {
-  const settings = useResponsiveQuality();
-  useSceneAnimation();
-
+/** Loki and everything he holds: the cables and the sparks running along them. */
+function Loki({ settings }: { settings: QualitySettings }) {
   const tendrils = useMemo(() => createTendrils(settings.tendrilDensity), [settings.tendrilDensity]);
   const curves = useMemo(() => createCurveTexture(tendrils), [tendrils]);
   useEffect(() => () => curves.dispose(), [curves]);
+
+  return (
+    <>
+      <Tendrils tendrils={tendrils} curves={curves} segments={settings.tubeSegments} sides={settings.tubeSides} />
+      <Character />
+      <EnergyParticles tendrils={tendrils} curves={curves} perPulse={settings.sparks} />
+    </>
+  );
+}
+
+function World() {
+  const settings = useResponsiveQuality();
+  useSceneAnimation();
 
   return (
     <>
@@ -78,10 +92,10 @@ function World() {
       <AtmosphericFog layers={settings.fogLayers} dust={settings.dust} />
       <WaterFloor />
       <CinematicLighting />
-      <Tendrils tendrils={tendrils} curves={curves} segments={settings.tubeSegments} sides={settings.tubeSides} />
-      <Character />
+      {SHOW_LOKI && <Loki settings={settings} />}
+      <Witches />
       <Rival />
-      <EnergyParticles tendrils={tendrils} curves={curves} perPulse={settings.sparks} />
+      <DoomsdayTitle />
       <PostEffects settings={settings} />
       <Preloader />
     </>

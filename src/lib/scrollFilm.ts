@@ -4,6 +4,8 @@
  * from here, so copy and camera can never drift apart.
  */
 
+import { SCROLL_FILM } from "./stage";
+
 /** Length of the reference video, in seconds; one second is one viewport. */
 export const SHOT_LENGTH = 4.0417;
 
@@ -15,6 +17,10 @@ export const SHOT_END = SHOT_START + SHOT_LENGTH;
 export const RIVAL_START = 7.85;
 
 export const TRACK = RIVAL_START + 3.5;
+
+/** The film's title arrives once the rival's eyes have lit, over this much track. */
+export const TITLE_FROM = RIVAL_START + 2.7;
+export const TITLE_ARRIVE = 0.55;
 
 export interface Waypoint {
   id: string;
@@ -33,12 +39,15 @@ export const WAYPOINTS: readonly Waypoint[] = [
   { id: "rival", label: "Rival", from: RIVAL_START, at: TRACK },
 ];
 
+/** Without the scroll film, the playhead stays on the last frame. */
+const REST = SCROLL_FILM ? 0 : TRACK;
+
 /** Live state. Mutated once per frame; never goes through React. */
 export const scroll = {
   /** Where the page is. */
-  target: 0,
+  target: REST,
   /** Damped playhead that everything is drawn from. */
-  t: 0,
+  t: REST,
   /** Damped playhead speed, about -1..1. */
   drag: 0,
 };

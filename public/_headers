@@ -13,3 +13,12 @@
 
 /fallback.webp
   Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/fallback-rival.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/doomsday-art.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/witches-art.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

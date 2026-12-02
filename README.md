@@ -1,6 +1,6 @@
 # Loki
 
-A personal fan piece. Loki, Doctor Doom and their logos belong to Marvel and Disney; the rival's artwork was supplied by the owner of this project. The title is a hand-drawn recreation of a title image supplied by the owner of this project.
+A personal fan piece. Loki, Doctor Doom and their logos belong to Marvel and Disney; the rival's artwork was supplied by the owner of this project. The title is a hand-drawn recreation of a title image supplied by the owner of this project. The Avengers: Doomsday title artwork (`artwork/doomsday-title.png` and `artwork/doomsday-title-hd.png`) was supplied by the owner of this project. The three witches are cut from a poster supplied by the owner of this project (`artwork/witches-poster.png`).
 
 A scroll-driven, real-time 3D scene built with Next.js, React Three Fiber and custom GLSL. Nothing in the scene is video or an imported model: the figure, the cables, the fog and the light are all procedural. The rival is sculpted the same way, with the supplied artwork (`public/rival-art.webp`) projected onto it from the front.
 
@@ -43,7 +43,14 @@ The Node version comes from `.node-version`. The project name is in `wrangler.to
 
 | To change | Edit |
 | --- | --- |
-| Title, the rival's name at the end, waypoint links | `src/components/WebsiteUI.tsx`, name lettering in `src/app/globals.css` (`.doom-name`) |
+| Show Loki, or let scroll drive the film (both currently off: the page holds still on the rival) | `src/lib/stage.ts` |
+| Title, the film title at the end, waypoint links | `src/components/WebsiteUI.tsx` |
+| Film title at the end (Avengers: Doomsday), a 3D model traced from `artwork/doomsday-title.png` with the full-size artwork projected onto it | Letter shapes in traced-image pixels, and where the artwork lands on them (`TITLE_ART`): `src/lib/titleGeometry.ts`. Surface, bevel light, glint, halo: `src/shaders/titleShader.ts`. Size, place in the frame, arrival, tilt: `src/components/DoomsdayTitle.tsx` |
+| The three witches behind the rival: outlines, masks | Traced in poster pixels: `src/lib/witchOutlines.ts`; sculpted from them in `src/lib/witchGeometry.ts` |
+| The witches' look: projected poster, rim light, hems fading into the mist | `src/shaders/witchShader.ts` |
+| Where the witches stand, on wide and tall screens | `PLACES` in `src/components/Witches.tsx` |
+| The witches' texture | Cut from `artwork/witches-poster.png` by `node --experimental-strip-types scripts/witches-art.mts`, which writes `public/witches-art.webp`. Re-run it after changing an outline |
+| Title texture | `artwork/doomsday-title-hd.png`, cropped to `public/doomsday-art.webp` (x 168, y 92, 1600 x 808). If the artwork changes size or position, re-register it and update `TITLE_ART` |
 | Title artwork | `artwork/loki-title.svg`, then export it at 1764 x 544 with transparency to `public/loki-title.webp` |
 | Scroll length and waypoint positions | `src/lib/scrollFilm.ts` |
 | Cable arrangement, pulse timing | `src/lib/tendrilPaths.ts` |
@@ -61,4 +68,4 @@ The Node version comes from `.node-version`. The project name is in `wrangler.to
 - `?quality=high|medium|low` forces a tier.
 - `?nowebgl` shows the still fallback.
 
-`public/fallback.webp` is a frame of the live scene. After visual changes, capture a new one at `?shot=1.25`.
+`public/fallback.webp` is a frame of the live scene. After visual changes, capture a new one at `?shot=1.25`. `public/fallback-rival.webp` is the still used while Loki is switched off: the rival's final frame with the title.

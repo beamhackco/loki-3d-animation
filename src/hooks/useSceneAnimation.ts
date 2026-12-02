@@ -75,8 +75,9 @@ function buildFilm() {
   tl.fromTo(shot, { rival: 0 }, { rival: 1, duration: 0.8, ease: "none" }, IN);
   tl.fromTo(shot, { dark: 0 }, { dark: 1, duration: 0.6, ease: "sine.out" }, IN - 0.15);
 
-  // A slow walk toward it; the eyes catch.
-  tl.to(shot, { distance: -2.3, targetY: -1.35, aimY: -0.05, camX: 0.55, duration: 1.2, ease: "sine.inOut" }, R + 2.1);
+  // A slow walk toward it; the eyes catch. The aim rises a little at the end,
+  // leaving room above him for the witch who stands behind him.
+  tl.to(shot, { distance: -2.3, targetY: -1.35, aimY: 0.12, camX: 0.55, duration: 1.2, ease: "sine.inOut" }, R + 2.1);
   tl.fromTo(shot, { rivalEyes: 0 }, { rivalEyes: 1, duration: 0.3, ease: "power2.in" }, R + 2.55);
   tl.to(shot, { halo: 0.95, energy: 0.6, duration: 0.6, ease: "sine.inOut" }, R + 2.6);
   tl.set({}, {}, TRACK);
